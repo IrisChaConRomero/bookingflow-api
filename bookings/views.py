@@ -1,3 +1,4 @@
+from django.shortcuts import render
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -5,6 +6,10 @@ from rest_framework.response import Response
 from .models import Booking, Room
 from .permissions import IsOwnerOrAdmin
 from .serializers import BookingSerializer, RoomSerializer
+
+
+def home_view(request):
+    return render(request, "bookings/home.html")
 
 
 class RoomViewSet(viewsets.ModelViewSet):
