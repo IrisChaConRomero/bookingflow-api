@@ -141,16 +141,15 @@
 
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .ascii-footer { grid-template-columns: 1fr; } }
     .marquee {
-      background: var(--black); color: #fff; overflow: hidden; padding: 0.85rem 0;
-      margin: 0 -0.4rem 1.6rem; border-radius: 12px;
-      border-top: 3px solid var(--orange); border-bottom: 3px solid var(--amber);
-      transform: rotate(-0.7deg);
+      background: var(--black); color: #fff; overflow: hidden; padding: 0.45rem 0;
+      margin: 0 0 0.9rem; border-radius: 10px;
+      border-top: 2px solid var(--orange); border-bottom: 2px solid var(--amber);
     }
-    .marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
     .marquee:hover .marquee-track { animation-play-state: paused; }
     .marquee-list { display: flex; list-style: none; flex-shrink: 0; }
-    .marquee-list li { display: inline-flex; align-items: center; padding: 0 1.4rem; font-family: var(--font-display); font-weight: 600; font-size: 1rem; white-space: nowrap; }
-    .marquee-list li::after { content: '✦'; margin-left: 2.4rem; color: var(--amber); font-size: 0.8rem; }
+    .marquee-list li { display: inline-flex; align-items: center; padding: 0 1rem; font-family: var(--font-display); font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+    .marquee-list li::after { content: '✦'; margin-left: 1.8rem; color: var(--amber); font-size: 0.72rem; }
     @keyframes marquee { to { transform: translateX(-50%); } }
     .ascii-footer {
       margin-top: 1.6rem; padding: 1.8rem 2rem; background: var(--black); color: #e9e6e0;
@@ -167,7 +166,16 @@
 <body>
   <div class="container">
     <section class="hero">
-      <span class="tape">Django REST Framework · SimpleJWT · OpenAPI · Docker</span>
+      <div class="marquee" aria-label="Rótulo interactivo">
+        <div class="marquee-track">
+          <ul class="marquee-list">
+            <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
+          </ul>
+          <ul class="marquee-list" aria-hidden="true">
+            <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
+          </ul>
+        </div>
+      </div>
       <h1>BookingFlow <span class="grad">API</span></h1>
       <p class="sub">
         API RESTful para gestión de salas y reservas con autenticación JWT, prevención de solapamientos horarios en base de datos, permisos por propietario/admin y documentación interactiva Swagger.
@@ -178,17 +186,6 @@
         <a href="/api/schema/" class="btn btn-outline">OpenAPI Schema</a>
       </div>
     </section>
-
-    <div class="marquee" aria-label="Rótulo interactivo">
-      <div class="marquee-track">
-        <ul class="marquee-list">
-          <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
-        </ul>
-        <ul class="marquee-list" aria-hidden="true">
-          <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
-        </ul>
-      </div>
-    </div>
 
     <div class="grid">
       <section class="panel-dark">
