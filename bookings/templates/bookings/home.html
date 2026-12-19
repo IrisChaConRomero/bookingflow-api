@@ -139,7 +139,29 @@
     .room-card small { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-3); }
     .pill { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; padding: 0.22rem 0.6rem; border-radius: 999px; background: rgba(34, 197, 94, 0.18); color: #15803d; }
 
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .ascii-footer { grid-template-columns: 1fr; } }
+    .marquee {
+      background: var(--black); color: #fff; overflow: hidden; padding: 0.85rem 0;
+      margin: 0 -0.4rem 1.6rem; border-radius: 12px;
+      border-top: 3px solid var(--orange); border-bottom: 3px solid var(--amber);
+      transform: rotate(-0.7deg);
+    }
+    .marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-list { display: flex; list-style: none; flex-shrink: 0; }
+    .marquee-list li { display: inline-flex; align-items: center; padding: 0 1.4rem; font-family: var(--font-display); font-weight: 600; font-size: 1rem; white-space: nowrap; }
+    .marquee-list li::after { content: '✦'; margin-left: 2.4rem; color: var(--amber); font-size: 0.8rem; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .ascii-footer {
+      margin-top: 1.6rem; padding: 1.8rem 2rem; background: var(--black); color: #e9e6e0;
+      border-radius: 22px; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--orange);
+      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 1.5rem;
+    }
+    .ascii-footer h3 { font-family: var(--font-display); font-size: 1.45rem; margin: 0.35rem 0 0.45rem; color: #fff; }
+    .ascii-footer p { color: #a7a29a; font-size: 0.95rem; margin-bottom: 1.1rem; }
+    .ascii { font-family: var(--font-mono); font-size: 8.5px; line-height: 1.05; letter-spacing: 0.06em; color: #e8e4dc; white-space: pre; justify-self: center; }
+    .ascii .hot { color: var(--orange); }
+    .ascii .warm { color: var(--amber); }
   </style>
 </head>
 <body>
@@ -156,6 +178,17 @@
         <a href="/api/schema/" class="btn btn-outline">OpenAPI Schema</a>
       </div>
     </section>
+
+    <div class="marquee" aria-label="Rótulo interactivo">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li>Django REST Framework</li><li>SimpleJWT Auth</li><li>Prevención de solapamientos</li><li>OpenAPI / Swagger</li><li>Docker Compose</li><li>4/4 APITestCase</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="grid">
       <section class="panel-dark">
@@ -181,9 +214,52 @@
         </div>
       </section>
     </div>
+
+    <footer class="ascii-footer">
+      <div>
+        <span class="tape" style="color:#161616;background:rgba(255,191,0,0.85);">Iris Chacón · Full Stack Developer</span>
+        <h3>BookingFlow API</h3>
+        <p>Pasa el cursor por el rótulo superior para pausarlo o explora la documentación interactiva en Swagger UI.</p>
+        <a href="https://github.com/IrisChaConRomero/bookingflow-api" target="_blank" rel="noopener noreferrer" class="btn btn-pixel">Ver repositorio en GitHub &rarr;</a>
+      </div>
+      <pre class="ascii" id="ascii-art" aria-hidden="true"></pre>
+    </footer>
   </div>
 
   <script>
+    (function(){
+      const el = document.getElementById('ascii-art');
+      if (!el) return;
+      const COLS = 44, ROWS = 18, ramp = ' .:-=+*#%@';
+      const c = document.createElement('canvas'); c.width = COLS; c.height = ROWS;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, COLS, ROWS);
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.save(); ctx.scale(1, 0.55); ctx.font = '800 ' + (ROWS * 1.55) + 'px system-ui, sans-serif';
+      ctx.fillText('</>', COLS / 2, (ROWS / 0.55) / 2 + 1); ctx.restore();
+      const d = ctx.getImageData(0, 0, COLS, ROWS).data, grid = [];
+      for (let y = 0; y < ROWS; y++) { const r = []; for (let x = 0; x < COLS; x++) r.push(d[(y * COLS + x) * 4] / 255); grid.push(r); }
+      let last = 0;
+      function loop(t) {
+        if (t - last > 95) {
+          last = t; let html = '';
+          for (let y = 0; y < ROWS; y++) {
+            for (let x = 0; x < COLS; x++) {
+              const v = grid[y][x];
+              if (v < 0.05) { html += Math.random() < 0.015 ? '<span class="warm">·</span>' : ' '; continue; }
+              const wave = Math.sin((x + y * 1.6) * 0.2 - t * 0.003);
+              const idx = Math.min(ramp.length - 1, Math.max(1, Math.round(v * (ramp.length - 1) - (wave > 0.85 ? 2 : 0))));
+              const ch = Math.random() < 0.015 ? '01'[Math.floor(Math.random() * 2)] : ramp[idx];
+              html += wave > 0.92 ? '<span class="hot">' + ch + '</span>' : wave > 0.8 ? '<span class="warm">' + ch + '</span>' : ch;
+            }
+            html += '\n';
+          }
+          el.innerHTML = html;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
     fetch('/api/rooms/')
       .then(r => r.json())
       .then(data => {
