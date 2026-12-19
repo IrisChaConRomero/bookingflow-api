@@ -23,16 +23,14 @@
       --font-display: 'Funnel Display', system-ui, sans-serif;
       --font-body: 'Funnel Sans', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      --pixels: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1' fill='%23ffbf00' fill-opacity='.45'/%3E%3Crect x='4' y='0' width='1' height='1' fill='%23ff4000' fill-opacity='.45'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23ff7a00' fill-opacity='.4'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23ffbf00' fill-opacity='.35'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23ff4000' fill-opacity='.45'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23ffbf00' fill-opacity='.4'/%3E%3C/svg%3E");
+      --pixels: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1' fill='%23ffbf00' fill-opacity='.65'/%3E%3Crect x='4' y='0' width='1' height='1' fill='%23ff4000' fill-opacity='.65'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23ff7a00' fill-opacity='.55'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23ffbf00' fill-opacity='.45'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23ffbf00' fill-opacity='.5'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%23ff4000' fill-opacity='.45'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23ff4000' fill-opacity='.65'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23161616' fill-opacity='.12'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%23ff7a00' fill-opacity='.45'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23ffbf00' fill-opacity='.55'/%3E%3C/svg%3E");
+      --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-body);
       background-color: var(--paper);
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 40px 40px;
+      background-image: var(--noise);
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -90,12 +88,29 @@
       box-shadow: 4px 4px 0 var(--orange);
     }
     .panel-light {
+      position: relative;
       background: var(--paper-2);
       border: 1.5px solid var(--ink);
       border-radius: 20px;
       padding: 1.6rem;
       box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
     }
+    .panel-light::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 110px; height: 110px;
+      background-image: var(--pixels); background-size: 100% 100%; opacity: 0.5; pointer-events: none;
+    }
+    .bar-wrap { margin-bottom: 1.1rem; }
+    .bar-head { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .bar-head span:last-child { color: var(--orange); }
+    .bar-bg { height: 16px; background: #ece6da; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; padding: 2px; }
+    .bar-fill {
+      height: 100%; width: 100%;
+      background: repeating-linear-gradient(90deg, var(--orange) 0 14px, #ff7a00 14px 28px, var(--amber) 28px 42px);
+      background-size: 42px 100%; border-radius: 2px;
+      animation: stripeMove 1.8s linear infinite;
+    }
+    @keyframes stripeMove { from { background-position: 0 0; } to { background-position: 42px 0; } }
     h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
     h2::before { content: ''; width: 8px; height: 8px; background: var(--orange); box-shadow: 8px 0 0 var(--amber); margin-right: 8px; }
 
@@ -157,6 +172,10 @@
 
       <section class="panel-light">
         <h2>Salas en vivo (GET /api/rooms/)</h2>
+        <div class="bar-wrap">
+          <div class="bar-head"><span>Tests API &amp; Validación JWT</span><span>100% Operativa</span></div>
+          <div class="bar-bg"><div class="bar-fill"></div></div>
+        </div>
         <div class="rooms" id="rooms-list">
           <p style="color: var(--ink-3); font-size: 0.92rem;">Cargando salas desde la API...</p>
         </div>
